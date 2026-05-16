@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Ensigna</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <!-- Página principal de Ensigna: busca productos, accede al modal de sesión y navega a categorías -->
+    <header class="cabecera">
+        <div class="marca">Ensigna</div>
+        <div class="derecha-cabecera">
+            <form id="formulario-busqueda" class="formulario-busqueda">
+                <input id="entrada-busqueda" type="search" placeholder="Buscar productos..." />
+                <button type="submit">Buscar</button>
+            </form>
+            <button id="boton-inicio-sesion">Iniciar sesión</button>
+            <button class="btn" onclick="toggleCart()">Carrito</button>
+        </div>
+    </header>
+
+    <main class="principal">
+        <section class="presentacion">
+            <h1>Ensigna</h1>
+            <p>Encuentra la ropa otaku perfecta para ti.</p>
+        </section>
+
+        <section class="productos" id="productos">
+            <a href="poleras.html" class="enlace-producto">
+                <article class="producto">
+                    <img src="Imagenes/Polera otaku.webp" alt="Polera otaku" />
+                    <div class="info-producto">
+
+                        <h3>Poleras</h3>
+                        <p>Poleras con estampados de anime y estilo callejero.</p>
+                    </div>
+                </article>
+            </a>
+            <a href="chalecos.html" class="enlace-producto">
+                <article class="producto">
+                    <img src="Imagenes/Chaleco.jpg" alt="Chaleco otaku" />
+                    <div class="info-producto">
+                        <h3>Chalecos</h3>
+                        <p>Chalecos con diseños inspirados en manga.</p>
+                    </div>
+                </article>
+            </a>
+            <a href="pantalones.html" class="enlace-producto">
+                <article class="producto">
+                    <img src="Imagenes/Pantalones.png" alt="Pantalones otaku" />
+                    <div class="info-producto">
+                        <h3>Pantalones</h3>
+                        <p>Pantalones de ropa urbana inspirada en anime.</p>
+                    </div>
+                </article>
+            </a>
+        </section>
+    </main>
+
+    <!-- Modal de inicio de sesión y registro, oculto hasta que el usuario hace clic en Iniciar sesión -->
+    <section class="inicio-sesion" id="inicio-sesion">
+        <div class="caja-inicio">
+            <button class="CerrarLogin" id="CerrarLogin">Cerrar</button>
+            <div class="pestanias-inicio">
+                <button type="button" id="pestania-ingreso" class="active">Entrar</button>
+                <button type="button" id="pestania-registro">Registrarse</button>
+            </div>
+            <h2 id="titulo-modal">Entrar a tu cuenta</h2>
+            <form id="formulario-ingreso">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" type="email" placeholder="tu@correo.com" required />
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena" type="password" placeholder="******" required />
+                <button type="submit">Entrar</button>
+                <p class="texto-alternar">¿No tienes cuenta? <button type="button" id="boton-mostrar-registro">Regístrate</button></p>
+            </form>
+            <form id="formulario-registro" class="oculto">
+                <label for="nombre-completo">Nombre completo</label>
+                <input id="nombre-completo" type="text" placeholder="Tu nombre" required />
+                <label for="correo-registro">Correo electrónico</label>
+                <input id="correo-registro" type="email" placeholder="tu@correo.com" required />
+                <label for="contrasena-registro">Contraseña</label>
+                <input id="contrasena-registro" type="password" placeholder="******" required />
+                <label for="confirmar-contrasena">Confirmar contraseña</label>
+                <input id="confirmar-contrasena" type="password" placeholder="******" required />
+                <button type="submit">Crear cuenta</button>
+                <p class="texto-alternar">¿Ya tienes cuenta? <button type="button" id="boton-mostrar-ingreso">Inicia sesión</button></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Script: controla el modal de acceso, alterna pestañas, valida formularios y filtra la búsqueda -->
+    <script>
+        const botonInicioSesion = document.getElementById('boton-inicio-sesion');
+        const inicioSesion = document.getElementById('inicio-sesion');
+        const cerrarLogin = document.getElementById('CerrarLogin');
+        const formularioIngreso = document.getElementById('formulario-ingreso');
+        const formularioRegistro = document.getElementById('formulario-registro');
+        const pestaniaIngreso = document.getElementById('pestania-ingreso');
+        const pestaniaRegistro = document.getElementById('pestania-registro');
+        const botonMostrarRegistro = document.getElementById('boton-mostrar-registro');
+        const botonMostrarIngreso = document.getElementById('boton-mostrar-ingreso');
+        const tituloModal = document.getElementById('titulo-modal');
+        const formularioBusqueda = document.getElementById('formulario-busqueda');
+        const entradaBusqueda = document.getElementById('entrada-busqueda');
+        const enlacesProductos = document.querySelectorAll('.enlace-producto');
+        const formularioCarrito = document.getAnimations(Carrito)
+
+
+
+        // Mostrar el formulario de ingreso y ocultar el formulario de registro
+        function mostrarIngreso() {
+            formularioIngreso.classList.remove('oculto');
+            formularioRegistro.classList.add('oculto');
+            pestaniaIngreso.classList.add('active');
+            pestaniaRegistro.classList.remove('active');
+            tituloModal.textContent = 'Entrar a tu cuenta';
+        }
+
+        // Mostrar el formulario de registro y ocultar el formulario de ingreso
+        function mostrarRegistro() {
+            formularioIngreso.classList.add('oculto');
+            formularioRegistro.classList.remove('oculto');
+            pestaniaIngreso.classList.remove('active');
+            pestaniaRegistro.classList.add('active');
+            tituloModal.textContent = 'Crear nueva cuenta';
+        }
+
+        botonInicioSesion.addEventListener('click', () => {
+            inicioSesion.classList.add('active');
+            mostrarIngreso();
+        });
+
+        cerrarLogin.addEventListener('click', () => {
+            inicioSesion.classList.remove('active');
+        });
+
+        inicioSesion.addEventListener('click', (event) => {
+            if (event.target === inicioSesion) {
+                inicioSesion.classList.remove('active');
+            }
+        });
+
+        pestaniaIngreso.addEventListener('click', mostrarIngreso);
+        pestaniaRegistro.addEventListener('click', mostrarRegistro);
+        botonMostrarRegistro.addEventListener('click', mostrarRegistro);
+        botonMostrarIngreso.addEventListener('click', mostrarIngreso);
+
+        formularioIngreso.addEventListener('submit', (event) => {
+            event.preventDefault();
+            alert('Has iniciado sesión correctamente');
+            inicioSesion.classList.remove('active');
+        });
+
+        formularioRegistro.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (document.getElementById('contrasena-registro').value !== document.getElementById('confirmar-contrasena').value) {
+                alert('Las contraseñas no coinciden.');
+                return;
+            }
+            alert('Cuenta creada correctamente');
+            inicioSesion.classList.remove('active');
+        });
+
+        formularioBusqueda.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const query = entradaBusqueda.value.toLowerCase().trim();
+            let found = false;
+            enlacesProductos.forEach((link) => {
+                const text = link.textContent.toLowerCase();
+                const visible = text.includes(query) || query === '';
+                link.style.display = visible ? 'block' : 'none';
+                if (visible) found = true;
+            });
+            if (query !== '' && !found) {
+                alert('No se encontró ningún producto que coincida.');
+            }
+        });
+
+    </script>
+</body>
+</html>
