@@ -1,0 +1,278 @@
+/* Estilos generales de Ensigna: diseño base, colores y tipografía */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #5c0841;
+    color: #222;
+}
+
+/* Cabecera del sitio: logo, búsqueda y botón de ingreso */
+.cabecera {
+    background: #111;
+    color: #ffffff;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.cabecera .marca {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.derecha-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Estilos del formulario de búsqueda al lado del botón de ingreso */
+.formulario-busqueda {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.formulario-busqueda input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 200px;
+}
+
+.formulario-busqueda button {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cabecera button,
+.cabecera .boton,
+.caja-inicio button,
+.presentacion button {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cabecera .boton {
+    white-space: nowrap;
+}
+
+.main, .principal {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.presentacion {
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.presentacion h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+}
+
+.presentacion p {
+    margin: 0 0 20px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Lista de tarjetas de productos para las categorías y sección principal */
+.productos {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.enlace-producto {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.producto {
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.producto img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.info-producto h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.info-producto p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Estilos del modal de inicio de sesión y registro */
+.inicio-sesion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.inicio-sesion.active {
+    display: flex;
+}
+
+.caja-inicio {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.pestanias-inicio {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.pestanias-inicio button {
+    flex: 1;
+    padding: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #f2f2f2;
+    color: #111;
+}
+
+.pestanias-inicio button.active,
+.formulario-busqueda button,
+.cabecera button {
+    background: #e63946;
+    color: #fff;
+    border: none;
+}
+
+.caja-inicio h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.caja-inicio label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 0.95rem;
+}
+
+.caja-inicio input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.caja-inicio button[type="submit"] {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+}
+
+.oculto {
+    display: none;
+}
+
+.CerrarLogin {
+    background: none;
+    border: none;
+    color: #111;
+    font-size: 1rem;
+    cursor: pointer;
+    float: right;
+}
+
+.texto-alternar {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.texto-alternar button {
+    border: none;
+    background: none;
+    color: #e63946;
+    cursor: pointer;
+    padding: 0;
+    font-weight: bold;
+}
+.footer {
+    text-align: center;
+    color: #fff;
+    font-size: 0.9rem;
+    margin: 40px 0 20px;
+}
+
+@media (max-width: 700px) {
+    .cabecera {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .derecha-cabecera {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .formulario-busqueda {
+        width: 100%;
+    }
+
+    .producto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .producto img {
+        margin: 0 auto;
+    }
+}
+
